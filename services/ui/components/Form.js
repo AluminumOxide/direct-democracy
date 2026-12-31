@@ -33,7 +33,7 @@ export default function Form({ formFields=[], reqFields=[], fields={}, keys=[], 
 			if(reqFields.indexOf(fld) >= 0) {
 				err[fld] = { error: false, checks: [function(v, k) {
 					const c = jsonChanges.objGet(Object.assign({},v), k)
-					if(!c || (typeof(c) == 'object' && Object.keys(c) == 0)) {
+					if((!c && c !== 0) || (typeof(c) == 'object' && Object.keys(c) == 0)) {
 						return 'Required Field'
 					}
 					return false
