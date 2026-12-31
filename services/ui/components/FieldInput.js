@@ -22,6 +22,9 @@ export default function FieldInput({ label, format, keys, opts, required=false, 
 			let lst = kcopy.pop()
 			let ptr = copy
 			kcopy.map((k) => { if(!ptr[k]){ ptr[k] = {} } ptr = ptr[k] })
+			if(format === 'integer' && Number.isInteger(ptr[lst])) {
+				return String(ptr[lst])
+			}
 			return ptr[lst] ? ptr[lst] : null
 		}
 	}
